@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLE ARCHITECT — Ultimate Version</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #c5a059; --dark: #121212; --bg: #fafafa; --white: #ffffff; --gray: #f2f2f2; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Manrope', sans-serif; background-color: var(--bg); color: var(--dark); line-height: 1.7; }
+
+        /* --- HEADER --- */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?auto=format&fit=crop&w=1600&q=80') center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 20px;
+        }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 10vw, 6rem); margin-bottom: 20px; }
+        .btn-main {
+            padding: 20px 40px; background: var(--gold); color: white; border: none; cursor: pointer;
+            font-weight: 800; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s;
+        }
+        .btn-main:hover { background: #ab8a4a; transform: translateY(-3px); }
+
+        /* --- MODAL --- */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); overflow-y: auto; }
+        .modal-content { background: white; max-width: 900px; margin: 40px auto; padding: clamp(20px, 5vw, 60px); position: relative; border-radius: 4px; }
+        .close { position: absolute; top: 20px; right: 30px; font-size: 40px; cursor: pointer; }
+
+        /* --- SECTIONS --- */
+        section { padding: 100px 10%; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 50px; position: relative; }
+        .section-title::after { content: ''; position: absolute; left: 0; bottom: -15px; width: 80px; height: 5px; background: var(--gold); }
+
+        /* --- INTRO SECTOR --- */
+        .intro-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .intro-text p { margin-bottom: 20px; font-size: 1.1rem; color: #555; }
+
+        /* --- 5 PILLARS --- */
+        .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .pillar-card { background: white; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid var(--gold); }
+        .pillar-card h3 { font-family: 'Playfair Display', serif; margin-bottom: 15px; font-size: 1.6rem; }
+        .pillar-card p { font-size: 0.95rem; color: #666; margin-bottom: 20px; }
+        .bar-bg { background: #eee; height: 6px; border-radius: 3px; overflow: hidden; }
+        .bar-fill { background: var(--gold); height: 100%; width: 0; transition: 2s width; }
+
+        /* --- LOOKBOOK --- */
+        .look-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .look-item { position: relative; height: 550px; overflow: hidden; border-radius: 8px; }
+        .look-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .look-item:hover img { transform: scale(1.1); }
+        .look-desc { position: absolute; bottom: 0; padding: 40px; background: linear-gradient(transparent, rgba(0,0,0,0.9)); color: white; }
+
+        /* --- CONSTRUCTOR --- */
+        .const-box { background: white; padding: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; border-radius: 15px; box-shadow: 0 20px 50px rgba(0,0,0,0.05); }
+        .tag-group { margin-bottom: 30px; }
+        .tag-btn { padding: 10px 20px; border: 1px solid #ddd; border-radius: 30px; cursor: pointer; background: none; margin: 5px; transition: 0.3s; font-family: inherit; }
+        .tag-btn.active { background: var(--dark); color: white; border-color: var(--dark); }
+        .preview-area { background: var(--dark); color: white; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+
+        /* --- QUIZ --- */
+        .quiz-card { background: var(--dark); color: white; padding: 60px; border-radius: 20px; max-width: 900px; margin: 0 auto; }
+        .q-step { display: none; }
+        .q-step.active { display: block; }
+        .opt-btn { width: 100%; padding: 18px; margin-bottom: 12px; background: rgba(255,255,255,0.05); border: 1px solid #333; color: white; cursor: pointer; text-align: left; transition: 0.3s; }
+        .opt-btn:hover { background: var(--gold); transform: translateX(10px); }
+
+        @media (max-width: 992px) { .intro-flex, .look-grid, .const-box { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p>Fashion Intelligence System</p>
+        <h1>STYLE ARCHITECT</h1>
+        <button class="btn-main" onclick="openModal()">Глубокая История и Советы</button>
+    </header>
+
+    <div id="bigModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 style="font-family:'Playfair Display'; color:var(--gold); font-size:2.5rem;">Энциклопедия Стиля</h2>
+            <p style="margin-top:20px;">Мода — это не просто смена юбок и воротников. Это визуальный код истории. Например, розовый цвет до 1940-х считался мужским (как производный от агрессивного красного), а голубой — женским. Понимание таких нюансов делает ваш стиль осознанным.</p>
+            <h3 style="margin-top:30px;">Эволюция и Смысл</h3>
+            <p>Наш проект создан, чтобы вы перестали покупать вещи и начали покупать "образы". Современный гардероб — это конструктор. Если фундамент (базовые вещи) заложен неверно, никакие тренды его не спасут.</p>
+            <h3 style="margin-top:30px;">Топ-5 профессиональных советов:</h3>
+            <ul style="padding-left:20px; line-height: 2;">
+                <li><strong>Инвестируйте в обувь:</strong> Люди считывают статус именно по ней.</li>
+                <li><strong>Правило трех цветов:</strong> Не мешайте более 3 активных цветов, если не уверены в своем мастерстве колориста.</li>
+                <li><strong>Портной — ваш лучший друг:</strong> Даже вещь из масс-маркета, идеально подогнанная по фигуре, выглядит на миллион.</li>
+                <li><strong>Аксессуары:</strong> Один качественный ремень может спасти самое скучное платье.</li>
+                <li><strong>Свет у лица:</strong> Всегда выбирайте оттенки у лица, которые "подсвечивают" вашу кожу, а не делают её серой.</li>
+            </ul>
+            <button class="btn-main" style="width:100%; margin-top:30px;" onclick="closeModal()">Закрыть и изучить сайт</button>
+        </div>
+    </div>
+
+    <section style="background: white;">
+        <div class="intro-flex">
+            <div class="intro-text">
+                <h2 class="section-title">Что делает этот сайт?</h2>
+                <p><strong>Style Architect</strong> — это ваш персональный навигатор в мире эстетики. Мы убрали лишний шум и оставили только математику стиля. Наша система анализирует ваши предпочтения и выдает готовую формулу образа.</p>
+                <p>Здесь вы не просто смотрите картинки, вы строите свою визуальную репутацию. Мы объединили историю моды, психологию цвета и современные алгоритмы подбора силуэта.</p>
+                <button class="btn-main" style="padding: 15px 30px;" onclick="document.getElementById('constructor').scrollIntoView()">Начать сборку</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80" style="width:100%; border-radius: 15px; box-shadow: 20px 20px 0 var(--gold);">
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">5 Столпов Вашего Образа</h2>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <h3>01. Цветотип</h3>
+                <p>Анализ температуры кожи и контрастности. Мы подбираем оттенки, которые скрывают усталость и подчеркивают яркость глаз.</p>
+                <div class="bar-bg"><div class="bar-fill" data-width="95%"></div></div>
+            </div>
+            <div class="pillar-card">
+                <h3>02. Тип Фигуры</h3>
+                <p>Работа с геометрией тела. Используем визуальные иллюзии, чтобы создать идеальный баланс плеч и бедер.</p>
+                <div class="bar-bg"><div class="bar-fill" data-width="85%"></div></div>
+            </div>
+            <div class="pillar-card">
+                <h3>03. Lifestyle</h3>
+                <p>Ваша одежда должна соответствовать вашему графику. Костюм для офиса и образ для прогулки — это разные функции.</p>
+                <div class="bar-bg"><div class="bar-fill" data-width="75%"></div></div>
+            </div>
+            <div class="pillar-card">
+                <h3>04. Психотип</h3>
+                <p>Трансляция внутреннего "Я". Вы лидер, творец или хранитель? Одежда скажет об этом за вас.</p>
+                <div class="bar-bg"><div class="bar-fill" data-width="100%"></div></div>
+            </div>
+            <div class="pillar-card">
+                <h3>05. Детали</h3>
+                <p>Акценты: очки, часы, фактура ткани. Именно мелкие детали отличают просто "одетого человека" от "стильного человека".</p>
+                <div class="bar-bg"><div class="bar-fill" data-width="90%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--gray);">
+        <h2 class="section-title">Концепции Образов</h2>
+        <div class="look-grid">
+            <div class="look-item">
+                <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80">
+                <div class="look-desc">
+                    <h3>Minimalist Elite</h3>
+                    <p>Чистый крой, монохромная палитра и премиальные ткани. Идеально для тех, кто не хочет ничего доказывать, но хочет выглядеть дорого.</p>
+                </div>
+            </div>
+            <div class="look-item">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80">
+                <div class="look-desc">
+                    <h3>Creative Avant-Garde</h3>
+                    <p>Игра форм, асимметрия и необычные фактуры. Для личностей, чей образ — это их главное высказывание миру.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="constructor">
+        <h2 class="section-title">Конструктор Формулы</h2>
+        <div class="const-box">
+            <div class="const-controls">
+                <div class="tag-group">
+                    <p><strong>1. Палитра:</strong></p>
+                    <button class="tag-btn" onclick="sel('col', 'Total Black')">Black</button>
+                    <button class="tag-btn" onclick="sel('col', 'Бежевый песок')">Sand</button>
+                    <button class="tag-btn" onclick="sel('col', 'Глубокий Синий')">Navy</button>
+                </div>
+                <div class="tag-group">
+                    <p><strong>2. Крой:</strong></p>
+                    <button class="tag-btn" onclick="sel('cut', 'Оверсайз')">Oversize</button>
+                    <button class="tag-btn" onclick="sel('cut', 'Тейлоринг')">Tailoring</button>
+                    <button class="tag-btn" onclick="sel('cut', 'Slim Fit')">Slim</button>
+                </div>
+                <div class="tag-group">
+                    <p><strong>3. Эстетика:</strong></p>
+                    <button class="tag-btn" onclick="sel('sty', 'Old Money')">Old Money</button>
+                    <button class="tag-btn" onclick="sel('sty', 'Streetwear')">Streetwear</button>
+                    <button class="tag-btn" onclick="sel('sty', 'Минимализм')">Minimalism</button>
+                </div>
+                <button class="btn-main" style="width:100%" onclick="build()">Сгенерировать ID</button>
+            </div>
+            <div class="preview-area" id="res">Параметры не выбраны</div>
+        </div>
+    </section>
+
+    <section style="background: var(--dark); color: white;">
+        <div class="quiz-card">
+            <h2 style="text-align:center; margin-bottom:40px; font-family:'Playfair Display'; font-size: 2.5rem;">Персональный Тест</h2>
+            <div id="quiz-flow"></div>
+            <div id="quiz-res" style="display:none; text-align:center;">
+                <h3 id="q-title" style="color:var(--gold); font-size: 2.5rem;"></h3>
+                <p id="q-desc" style="margin: 20px 0; font-size: 1.2rem;"></p>
+                <button class="btn-main" onclick="location.reload()">Пройти еще раз</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Модалка
+        function openModal() { document.getElementById('bigModal').style.display='block'; }
+        function closeModal() { document.getElementById('bigModal').style.display='none'; }
+
+        // Графики
+        const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.style.width = e.target.dataset.width; }));
+        document.querySelectorAll('.bar-fill').forEach(b => obs.observe(b));
+
+        // Конструктор
+        let myData = { col:'', cut:'', sty:'' };
+        function sel(k, v) { 
+            myData[k] = v; 
+            event.target.parentElement.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        function build() {
+            if(!myData.col || !myData.cut || !myData.sty) return alert("Выбери всё!");
+            document.getElementById('res').innerHTML = `<div style="animation:fadeIn 0.5s"><h3>ВАША ФОРМУЛА:</h3><p style="font-size:1.5rem; margin:15px 0;">${myData.sty}</p><p>${myData.col} + ${myData.cut}</p></div>`;
+        }
+
+        // Тест (10 вопросов)
+        const questions = [
+            {q: "Ваш идеальный выходной?", a:["Музей", "Спорт", "Встреча с друзьями", "Дома с книгой"]},
+            {q: "Какую обувь выберете?", a:["Лоферы", "Кроссовки", "Ботинки", "Мюли"]},
+            {q: "Любимый цвет в базе?", a:["Белый", "Черный", "Серый", "Бежевый"]},
+            {q: "Важен ли бренд?", a:["Да, это статус", "Нет, важен комфорт", "Важна идея", "Только качество"]},
+            {q: "Ваш аксессуар?", a:["Часы", "Рюкзак", "Шарф", "Очки"]},
+            {q: "Ткань?", a:["Шелк", "Деним", "Шерсть", "Лен"]},
+            {q: "Силуэт?", a:["По фигуре", "Свободный", "Смешанный", "Архитектурный"]},
+            {q: "Что в сумке?", a:["Парфюм", "Ноутбук", "Ничего лишнего", "Блокнот"]},
+            {q: "Ваш город?", a:["Лондон", "Берлин", "Париж", "Нью-Йорк"]},
+            {q: "Ваша музыка?", a:["Классика", "Техно", "Джаз", "Инди"]}
+        ];
+        let curr = 0;
+        function initQuiz() {
+            const flow = document.getElementById('quiz-flow');
+            questions.forEach((q, i) => {
+                let html = `<div class="q-step ${i==0?'active':''}" id="q-${i}"><p style="font-size:1.5rem; margin-bottom:25px;">${i+1}. ${q.q}</p>`;
+                q.a.forEach(ans => html += `<button class="opt-btn" onclick="nextStep()">${ans}</button>`);
+                flow.innerHTML += html + `</div>`;
+            });
+        }
+        function nextStep() {
+            document.getElementById(`q-${curr}`).classList.remove('active');
+            curr++;
+            if(curr < questions.length) document.getElementById(`q-${curr}`).classList.add('active');
+            else {
+                document.getElementById('quiz-flow').style.display='none';
+                document.getElementById('q-title').innerText = "Ваш Архетип: Эстет";
+                document.getElementById('q-desc').innerText = "Вы цените баланс между классикой и современностью. Ваша формула — минимализм с дорогими акцентами.";
+                document.getElementById('quiz-res').style.display='block';
+            }
+        }
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
